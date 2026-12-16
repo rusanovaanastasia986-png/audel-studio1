@@ -1,0 +1,188 @@
+#studio h2 {
+  margin-left: 17vw;
+}
+
+#philosophy h2 {
+  font-size: clamp(54px, 10vw, 160px);
+}
+
+/* Projects */
+
+#projects {
+  padding: 11vh 0 6vh;
+  overflow: clip;
+}
+
+#projects h2 {
+  margin: 0 var(--edge) 5vh;
+  font-size: min(9vh, 7vw);
+}
+
+.project-track {
+  display: flex;
+  gap: 4vw;
+  padding: 0 var(--edge);
+  position: relative;
+}
+
+.project-track a {
+  flex: none;
+  width: 47vw;
+  display: block;
+}
+
+.project-track a:last-child {
+  margin-right: var(--edge);
+}
+
+.project-image {
+  overflow: hidden;
+}
+
+.project-track img {
+  height: 52vh;
+  transition: transform 1s;
+}
+
+.project-track a:hover {
+  opacity: 1;
+}
+
+.project-track a:hover img {
+  transform: scale(1.05);
+}
+
+figcaption {
+  margin: 2vh 0 1vh;
+}
+
+.project-track figcaption + p {
+  color: #64645f;
+}
+
+@media (max-width: 899px),
+  (max-height: 569px),
+  (prefers-reduced-motion: reduce) {
+  .project-track {
+    display: grid;
+    gap: 56px;
+  }
+
+  .project-track a {
+    width: 100%;
+  }
+
+  .project-track img {
+    height: auto;
+    aspect-ratio: 1.5;
+  }
+
+  #projects h2 {
+    font-size: clamp(42px, 8vw, 82px);
+  }
+}
+
+/* Services */
+
+.service {
+  border-top: 1px solid #85858080;
+}
+
+.service button {
+  padding: 2vw 0;
+  text-align: left;
+  letter-spacing: -0.025em;
+}
+
+.service button:hover {
+  color: var(--bronze);
+}
+
+.service .split {
+  margin: 0 0 4vw 4vw;
+  animation: open 0.55s;
+}
+
+.service img {
+  aspect-ratio: 2;
+}
+
+/* Contact */
+
+.contact-form {
+  margin: 7vw 0 0 auto;
+  width: min(760px, 85%);
+}
+
+.contact-form fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.contact-form label {
+  min-width: 0;
+  color: var(--sand);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  background: var(--ink);
+  color: white;
+  border-bottom: 1px solid var(--grey);
+  padding: 14px 0;
+  border-radius: 0;
+}
+
+.contact-form textarea {
+  height: 110px;
+}
+
+.contact-form :user-invalid {
+  border-color: #e9a98e;
+}
+
+.contact-form button {
+  justify-self: start;
+}
+
+.contact-form p {
+  margin: 24px 0 8px;
+  font-size: 13px;
+  color: var(--sand);
+}
+
+@media (max-width: 899px) {
+  #studio h2 {
+    margin-left: 0;
+  }
+
+  .service button {
+    padding: 24px 0;
+    gap: 16px;
+  }
+
+  .service .split {
+    margin: 0 0 28px;
+  }
+
+  .contact-form {
+    width: 100%;
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-form fieldset {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 370px) {
+  .service button {
+    gap: 10px;
+  }
+}

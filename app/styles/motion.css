@@ -1,0 +1,74 @@
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--milk);
+  font: 10vw var(--serif);
+  z-index: 100;
+  pointer-events: none;
+}
+
+#loader small {
+  position: absolute;
+  bottom: 6%;
+  right: 5%;
+  font: 16px var(--sans);
+}
+
+#progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--bronze);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 80;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #cursor {
+    position: fixed;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 100%;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 81;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .hero-scene img.active {
+    transform: none;
+  }
+
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}

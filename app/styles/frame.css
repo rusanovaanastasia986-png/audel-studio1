@@ -1,0 +1,154 @@
+.skip-link {
+  position: fixed;
+  top: -100px;
+  background: white;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  height: 108px;
+  z-index: 40;
+  transition:
+    background 0.45s,
+    height 0.45s,
+    color 0.45s;
+}
+
+header.solid {
+  height: 74px;
+  background: var(--ink);
+}
+
+header.light {
+  background: var(--milk);
+  color: var(--ink);
+}
+
+.logo {
+  font: 400 38px/1 var(--serif);
+  letter-spacing: -0.045em;
+  gap: 4px;
+}
+
+.logo sup {
+  font: 11px Arial;
+  top: -10px;
+}
+
+nav {
+  display: flex;
+  gap: clamp(24px, 3.3vw, 66px);
+  font-size: 14px;
+}
+
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.4s;
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+dialog {
+  background: var(--ink);
+  color: white;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 20vh 8vw;
+  font: min(14vw, 13svh)/1.2 var(--serif);
+}
+
+dialog[open] {
+  animation: open 0.5s ease;
+}
+
+dialog button {
+  position: absolute;
+  right: 6%;
+  top: 32px;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+footer {
+  font-size: 13px;
+  border-top: 1px solid #85858055;
+  padding-block: 5vw 1vw;
+}
+
+.footer-logo {
+  font-size: 27vw;
+  line-height: 1.12;
+  text-align: center;
+  margin-top: 4vw;
+}
+
+@media (max-width: 899px) {
+  nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  header {
+    height: 82px;
+  }
+
+  header .outline-button {
+    margin-left: auto;
+    margin-right: 20px;
+    font-size: 12px;
+    padding: 8px 15px;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 31px;
+  }
+
+  footer {
+    padding-block: 50px 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-logo {
+    font-size: 26vw;
+  }
+}
+
+@media (max-width: 370px) {
+  header .outline-button {
+    margin-right: 12px;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+}

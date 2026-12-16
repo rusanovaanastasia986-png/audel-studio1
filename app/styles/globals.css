@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #111110;
+  --milk: #f4f1eb;
+  --sand: #c4b5a0;
+  --grey: #858580;
+  --bronze: #9c8264;
+  --sans: "Manrope Variable", sans-serif;
+  --serif: "Cormorant Garamond", serif;
+  --edge: 5vw;
+}
+
+body {
+  margin: 0;
+  background: var(--milk);
+  color: var(--ink);
+  font: 500 15px/1.6 var(--sans);
+  overflow-x: clip;
+}
+
+a,
+button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition:
+    opacity 0.35s,
+    color 0.35s,
+    background 0.35s;
+}
+
+a:hover {
+  opacity: 0.74;
+}
+
+svg {
+  stroke-width: 1.35;
+  flex-shrink: 0;
+}
+
+.theme-dark {
+  color: var(--milk);
+  background: var(--ink);
+}
+
+.theme-dark em {
+  color: var(--sand);
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+figcaption,
+.footer-logo {
+  font: 400 clamp(64px, 8.7vw, 160px)/0.93 var(--serif);
+  letter-spacing: -0.052em;
+}
+
+h1 {
+  margin: 3.6vh 0;
+}
+
+h2 {
+  font-size: clamp(52px, 7vw, 130px);
+  max-width: 13em;
+}
+
+figcaption,
+h3 {
+  font-size: clamp(32px, 3.6vw, 72px);
+  line-height: 1.1;
+}
+
+em {
+  font-weight: 400;
+}
+
+.section-label,
+small {
+  font: 600 11px/1.5 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.section-label:not(.scroll-link)::before {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+}
+
+small {
+  color: #856e53;
+}
+
+/* Shared layout and actions */
+
+header,
+.hero-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: 0;
+  width: 100%;
+  padding: 0 var(--edge);
+  color: var(--milk);
+}
+
+nav,
+.scroll-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.outline-button {
+  border: 1px solid currentColor;
+  border-radius: 60px;
+  padding: 12px 23px;
+  font-size: 14px;
+  gap: 20px;
+}
+
+.outline-button:hover,
+.slide-controls button:hover {
+  background: var(--milk);
+  color: var(--ink);
+  opacity: 1;
+}
+
+.light .outline-button:hover {
+  background: var(--ink);
+  color: white;
+}
+
+.section-pad,
+footer {
+  padding: 10vw var(--edge);
+}
+
+.section-pad > .section-label {
+  margin-bottom: 5vw;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10vw;
+  margin-top: 6vw;
+}
+
+.split img,
+.project-track img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 1.18;
+}
+
+.split p {
+  font-size: clamp(17px, 1.45vw, 26px);
+  max-width: 35ch;
+}
+
+.split p + p {
+  margin-top: 2em;
+}
+
+figcaption,
+.service button {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  width: 100%;
+}
+
+figcaption svg,
+.service h3 span {
+  margin-left: auto;
+}
+
+@media (max-width: 899px) {
+  h1 {
+    font-size: 13.6vw;
+  }
+
+  .section-pad {
+    padding-block: 90px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 45px;
+  }
+
+  .section-pad > .section-label {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --edge: 6vw;
+  }
+
+  .section-label {
+    font-size: 9px;
+  }
+
+  h3 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+
+  h1 {
+    font-size: 15.5vw;
+  }
+}
